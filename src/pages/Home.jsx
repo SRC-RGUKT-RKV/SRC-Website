@@ -122,8 +122,8 @@ export default function Home() {
 
   const featuredLead = teamMembers[0] || null;
   const secondaryMembers = teamMembers.slice(1, 4);
-  const bottomRowMembers = teamMembers.slice(4, 6);
-  const mobilePreviewMembers = teamMembers.slice(0, 6);
+  const bottomRowMembers = teamMembers.slice(4, 7);
+  const mobilePreviewMembers = teamMembers.slice(0, 7);
 
   const primaryEvent = featuredEvents[0] || null;
   const secondaryEvents = featuredEvents.slice(1, 3);
@@ -570,13 +570,15 @@ export default function Home() {
                   member={featuredLead}
                   variant="featured"
                   className={`${
-                    secondaryMembers.length > 0 ? 'col-span-5' : 'col-span-7'
+                    secondaryMembers.length > 0 ? 'col-span-5' : 'col-span-12'
                   } row-span-2 h-full !min-h-0`}
                 />
 
                 {secondaryMembers.length > 0 && (
                   <div
-                    className={`col-span-7 row-span-1 grid gap-4 ${
+                    className={`col-span-7 grid gap-4 ${
+                      bottomRowMembers.length > 0 ? 'row-span-1' : 'row-span-2'
+                    } ${
                       secondaryMembers.length === 1
                         ? 'grid-cols-1'
                         : secondaryMembers.length === 2
@@ -595,50 +597,26 @@ export default function Home() {
                   </div>
                 )}
 
-                <div
-                  className={`grid gap-4 ${
-                    secondaryMembers.length > 0
-                      ? bottomRowMembers.length === 2
-                        ? 'col-span-7 row-span-1 grid-cols-3'
-                        : bottomRowMembers.length === 1
-                          ? 'col-span-7 row-span-1 grid-cols-2'
-                          : 'col-span-7 row-span-1 grid-cols-1'
-                      : 'col-span-5 row-span-2 grid-cols-1'
-                  }`}
-                >
-                  {bottomRowMembers.map((member) => (
-                    <MemberCard
-                      key={member.id}
-                      member={member}
-                      variant="standard"
-                      className="h-full !min-h-0"
-                    />
-                  ))}
-
-                  <Link
-                    to="/team"
-                    aria-label="Explore complete SRC team"
-                    className="src-btn-maroon src-interactive-card group flex flex-col justify-between rounded-xl p-6"
+                {bottomRowMembers.length > 0 && (
+                  <div
+                    className={`col-span-7 row-span-1 grid gap-4 ${
+                      bottomRowMembers.length === 1
+                        ? 'grid-cols-1'
+                        : bottomRowMembers.length === 2
+                          ? 'grid-cols-2'
+                          : 'grid-cols-3'
+                    }`}
                   >
-                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-light">
-                      Full Panel
-                    </span>
-                    <div className="flex items-end justify-between gap-4">
-                      <div>
-                        <span className="block font-display text-3xl font-bold">
-                          {teamMembers.length}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-paper/80">
-                          View all council members
-                        </span>
-                      </div>
-                      <ArrowRight
-                        className="h-7 w-7 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5"
-                        aria-hidden="true"
+                    {bottomRowMembers.map((member) => (
+                      <MemberCard
+                        key={member.id}
+                        member={member}
+                        variant="standard"
+                        className="h-full !min-h-0"
                       />
-                    </div>
-                  </Link>
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Mobile Horizontal Carousel (< 1024px) */}
