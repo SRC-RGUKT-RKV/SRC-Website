@@ -96,7 +96,7 @@ export default function EventForm({
         uploadedRows.push({
           url: path,
           media_type: file.type.startsWith('video/') ? 'video' : 'image',
-          title: file.name,
+          title: file.type.startsWith('video/') ? file.name : null,
           caption: '',
           display_order: mediaItems.length + uploadedRows.length,
         });

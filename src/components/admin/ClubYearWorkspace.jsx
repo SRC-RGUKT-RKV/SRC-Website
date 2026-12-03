@@ -641,7 +641,7 @@ export default function ClubYearWorkspace({
           club_academic_year_id: selectedYear.id,
           media_type: file.type.startsWith('video/') ? 'video' : 'image',
           url: path,
-          title: file.name,
+          title: file.type.startsWith('video/') ? file.name : null,
           caption: '',
           display_order: mediaItems.length + rows.length,
           status: 'published',

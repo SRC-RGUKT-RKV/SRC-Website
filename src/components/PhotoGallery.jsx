@@ -7,6 +7,18 @@ import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
  * - Escape key closing
  * - Mobile horizontal touch swipe gestures
  */
+function getDisplayCaption(caption = '') {
+  const clean = String(caption || '').trim();
+  if (!clean) return '';
+  if (
+    /\.(jpe?g|png|webp|avif|gif|heic|bmp)$/i.test(clean) ||
+    /^(whatsapp image|img[_-\s]|dsc[_-\s]|pxl[_-\s]|screenshot[_-\s])/i.test(clean)
+  ) {
+    return '';
+  }
+  return clean;
+}
+
 export default function PhotoGallery({ images = [], eventTitle = 'Event' }) {
   const [activeIdx, setActiveIdx] = useState(null);
   const touchStartX = useRef(0);
@@ -68,35 +80,38 @@ export default function PhotoGallery({ images = [], eventTitle = 'Event' }) {
     <div>
       {/* Editorial Asymmetric Thumbnail Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {images.map((item, idx) => (
-          <button
-            key={`${item.src}-${idx}`}
-            type="button"
-            onClick={() => setActiveIdx(idx)}
-            aria-label={`Open photo ${idx + 1} of ${images.length}: ${item.caption || eventTitle}`}
-            className={`src-interactive-card group relative overflow-hidden rounded-xl border border-line/15 bg-navy-deep text-left hover:border-gold/75 ${
-              idx === 0 && images.length >= 3
-                ? 'sm:col-span-2 aspect-[16/10]'
-                : 'aspect-[4/3]'
-            }`}
-          >
-            <img
-              src={item.src}
-              alt={item.caption || `${eventTitle} photo ${idx + 1}`}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
-            <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-paper/25 bg-navy-dark/65 text-paper opacity-0 transition-opacity group-hover:opacity-100">
-              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            {item.caption && (
-              <p className="absolute right-4 bottom-3 left-4 truncate text-xs text-paper/90">
-                {item.caption}
-              </p>
-            )}
-          </button>
-        ))}
+        {images.map((item, idx) => {
+          const displayCaption = getDisplayCaption(item.caption);
+          return (
+            <button
+              key={`${item.src}-${idx}`}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              aria-label={`Open photo ${idx + 1} of ${images.length}: ${displayCaption || eventTitle}`}
+              className={`src-interactive-card group relative overflow-hidden rounded-xl border border-line/15 bg-navy-deep text-left hover:border-gold/75 ${
+                idx === 0 && images.length >= 3
+                  ? 'sm:col-span-2 aspect-[16/10]'
+                  : 'aspect-[4/3]'
+              }`}
+            >
+              <img
+                src={item.src}
+                alt={displayCaption || `${eventTitle} photo ${idx + 1}`}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/65 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-100" />
+              <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-paper/25 bg-navy-dark/65 text-paper opacity-0 transition-opacity group-hover:opacity-100">
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              {displayCaption && (
+                <p className="absolute right-4 bottom-3 left-4 truncate text-xs text-paper/90">
+                  {displayCaption}
+                </p>
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {/* Lightbox Dialog */}
@@ -143,12 +158,12 @@ export default function PhotoGallery({ images = [], eventTitle = 'Event' }) {
             <figure className="flex max-h-[75dvh] flex-col items-center">
               <img
                 src={currentItem.src}
-                alt={currentItem.caption || eventTitle}
+                alt={getDisplayCaption(currentItem.caption) || eventTitle}
                 className="max-h-[68dvh] max-w-full rounded-lg border border-gold/25 object-contain shadow-2xl"
               />
-              {currentItem.caption && (
+              {getDisplayCaption(currentItem.caption) && (
                 <figcaption className="mt-4 max-w-xl text-center text-sm text-paper/80">
-                  {currentItem.caption}
+                  {getDisplayCaption(currentItem.caption)}
                 </figcaption>
               )}
             </figure>

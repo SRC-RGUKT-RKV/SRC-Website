@@ -132,6 +132,18 @@ export function mapMemberRow(row, batch = null, index = 0) {
   };
 }
 
+function cleanGalleryCaption(text = '') {
+  const clean = String(text || '').trim();
+  if (!clean) return '';
+  if (
+    /\.(jpe?g|png|webp|avif|gif|heic|bmp)$/i.test(clean) ||
+    /^(whatsapp image|img[_-\s]|dsc[_-\s]|pxl[_-\s]|screenshot[_-\s])/i.test(clean)
+  ) {
+    return '';
+  }
+  return clean;
+}
+
 export function mapEventRow(row) {
   const publishedMedia = (row.event_media || [])
     .filter((m) => m.status === 'published')
@@ -142,7 +154,7 @@ export function mapEventRow(row) {
     .map((m) => ({
       id: m.id,
       src: getPublicStorageUrl(STORAGE_BUCKETS.EVENT_MEDIA, m.url),
-      caption: m.caption || m.title || '',
+      caption: cleanGalleryCaption(m.caption),
     }));
 
   const videos = publishedMedia
@@ -454,7 +466,7 @@ export function mapClubYearRow(row) {
     .map((m) => ({
       id: m.id,
       src: getPublicStorageUrl(STORAGE_BUCKETS.EVENT_MEDIA, m.url),
-      caption: m.caption || m.title || '',
+      caption: cleanGalleryCaption(m.caption),
       activityId: m.activity_id || null,
     }));
 
